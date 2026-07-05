@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Колода предсказаний для системного аналитика с IT-юмором. Вытяни карту дня — кот-аналитик подскажет, что ждёт в спринте. 22 карты. От автора канала @solo_teach.">
+<meta name="theme-color" content="#171029">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Оракул Системного Аналитика">
+<meta property="og:description" content="Вытяни карту дня — кот-аналитик подскажет, что ждёт в спринте. 22 карты предсказаний с IT-юмором. От @solo_teach.">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<title>Оракул Системного Аналитика</title>
+<style>
+  :root{
+    --void:#171029; --void2:#1f1636; --velvet:#2a1f47; --velvet2:#352755;
+    --gild:#d4a94a; --gild2:#f0cd7a; --gild-dim:#9c7c39;
+    --parch:#f4ead2; --parch2:#e7d8b6; --ink:#2c2138; --ink2:#574a63;
+    --mist:#b3a7cf;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,"Segoe UI",Roboto,sans-serif;
+    --mono:"Cascadia Code","Consolas",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #2a1c4d 0%, transparent 60%),
+      radial-gradient(900px 600px at 85% 110%, #241a3d 0%, transparent 55%),
+      var(--void);
+    color:var(--parch); font-family:var(--sans); min-height:100vh; overflow-x:hidden; position:relative; line-height:1.55;
+  }
+  .sky{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+  .star{position:absolute; background:var(--gild2); border-radius:50%; box-shadow:0 0 6px 1px rgba(240,205,122,.5); opacity:.5; animation:tw 4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.9;transform:scale(1.15)}}
+  .wrap{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:52px 22px 70px}
+
+  header{text-align:center; margin-bottom:30px}
+  .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--gild); margin:0 0 14px}
+  h1{font-family:var(--serif); font-weight:400; margin:0; line-height:1.05; font-size:clamp(34px,7vw,62px); letter-spacing:.01em; text-wrap:balance; color:var(--parch); text-shadow:0 2px 18px rgba(240,205,122,.18)}
+  h1 .amp{color:var(--gild2); font-style:italic}
+  .lede{max-width:54ch; margin:16px auto 0; color:var(--mist); font-size:16px; text-wrap:balance}
+  .rule{display:flex; align-items:center; justify-content:center; gap:14px; margin:22px auto 4px; color:var(--gild-dim)}
+  .rule::before,.rule::after{content:""; height:1px; width:64px; background:linear-gradient(90deg,transparent,var(--gild-dim))}
+  .rule::after{background:linear-gradient(90deg,var(--gild-dim),transparent)}
+  .rule span{font-size:15px; color:var(--gild)}
+
+  .stage{display:grid; grid-template-columns:340px 1fr; gap:34px; align-items:start; margin-top:26px}
+  @media(max-width:780px){.stage{grid-template-columns:1fr; gap:26px; justify-items:center}}
+  .card-slot{perspective:1400px; width:340px; max-width:88vw}
+  .tcard{position:relative; width:100%; aspect-ratio:340/560; transform-style:preserve-3d; transition:transform .9s cubic-bezier(.2,.7,.2,1); cursor:pointer}
+  .tcard.flipped{transform:rotateY(180deg)}
+  .face{position:absolute; inset:0; backface-visibility:hidden; border-radius:18px; overflow:hidden; box-shadow:0 24px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(240,205,122,.12)}
+  .face.back{
+    background:repeating-linear-gradient(45deg, rgba(240,205,122,.05) 0 10px, transparent 10px 20px), radial-gradient(circle at 50% 40%, var(--velvet2), var(--velvet) 70%);
+    border:1px solid var(--gild-dim); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:20px}
+  .back .frame{position:absolute; inset:12px; border:1px solid rgba(240,205,122,.4); border-radius:12px; pointer-events:none}
+  .back .frame::before{content:"❖"; position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:var(--velvet); color:var(--gild); padding:0 8px; font-size:15px}
+  .back .frame::after{content:"❖"; position:absolute; bottom:-11px; left:50%; transform:translateX(-50%); background:var(--velvet); color:var(--gild); padding:0 8px; font-size:15px}
+  .back .bwordmark{font-family:var(--mono); font-size:11px; letter-spacing:.32em; color:var(--gild); text-transform:uppercase; margin-top:10px}
+  .back .bsub{font-family:var(--serif); font-style:italic; color:var(--mist); font-size:13px}
+  .zzz{position:absolute; font-family:var(--serif); color:var(--gild2); opacity:.85}
+
+  .face.front{transform:rotateY(180deg); background:linear-gradient(180deg,var(--parch),var(--parch2)); color:var(--ink); border:1px solid var(--gild); display:flex; flex-direction:column; padding:16px 16px 14px}
+  .front .inner-b{position:absolute; inset:9px; border:1.5px solid var(--gild-dim); border-radius:12px; pointer-events:none}
+  .front .corner{position:absolute; color:var(--gild-dim); font-size:14px}
+  .front .corner.tl{top:14px;left:15px} .front .corner.tr{top:14px;right:15px}
+  .front .corner.bl{bottom:12px;left:15px} .front .corner.br{bottom:12px;right:15px}
+  .fnum{font-family:var(--serif); text-align:center; letter-spacing:.15em; color:var(--gild-dim); font-size:14px; margin-top:6px}
+  .fname{font-family:var(--serif); text-align:center; font-size:24px; line-height:1.05; margin:1px 0 2px; color:var(--ink); text-wrap:balance}
+  .fit{font-family:var(--mono); text-align:center; font-size:11px; color:#8a5a2f; margin-bottom:4px}
+  .illus{display:flex; align-items:center; justify-content:center; margin:2px 6px 2px}
+  .illus svg{width:100%; height:100%; max-height:210px}
+  .fpred{font-family:var(--serif); font-style:italic; font-size:16px; text-align:center; color:var(--ink); line-height:1.36; padding:6px 6px 2px; text-wrap:balance; flex:1; display:flex; align-items:center; justify-content:center}
+
+  .reading{align-self:center; min-height:200px; padding-top:8px}
+  .reading .prompt{color:var(--mist); font-family:var(--serif); font-style:italic; font-size:20px; line-height:1.5; max-width:40ch}
+  .reading .prompt .k{color:var(--gild2); font-style:normal; font-family:var(--mono); font-size:14px}
+  .r-eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gild); margin:0 0 16px}
+  .r-pred{font-family:var(--serif); font-size:clamp(24px,3.4vw,34px); line-height:1.32; color:var(--parch); text-wrap:balance; margin:0}
+  .r-pred::before{content:"«"; color:var(--gild-dim)} .r-pred::after{content:"»"; color:var(--gild-dim)}
+  .r-sign{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-top:22px; color:var(--mist)}
+  .r-sign .dash{color:var(--gild-dim)}
+  .r-sign .nm{font-family:var(--serif); font-size:19px; color:var(--gild2)}
+  .r-sign .num{font-family:var(--serif); font-size:13px; color:var(--gild-dim); letter-spacing:.1em}
+  .r-sign .th{font-family:var(--mono); font-size:12px; color:#b79a5a}
+
+  .controls{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
+  button{font-family:var(--mono); font-size:13px; letter-spacing:.05em; cursor:pointer; border-radius:30px; padding:13px 24px; border:1px solid var(--gild); transition:.2s; background:transparent; color:var(--gild2)}
+  button.primary{background:linear-gradient(180deg,var(--gild2),var(--gild)); color:#2a1c05; border-color:var(--gild2); font-weight:600; box-shadow:0 8px 24px -8px rgba(240,205,122,.5)}
+  button.primary:hover{transform:translateY(-2px); box-shadow:0 12px 30px -8px rgba(240,205,122,.6)}
+  button.ghost:hover{background:rgba(240,205,122,.1)}
+
+  .gal-head{display:flex; align-items:center; gap:14px; margin:66px 0 22px; color:var(--gild-dim)}
+  .gal-head::before,.gal-head::after{content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,var(--gild-dim))}
+  .gal-head::after{background:linear-gradient(90deg,var(--gild-dim),transparent)}
+  .gal-head span{font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gild); white-space:nowrap}
+  .gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:14px}
+  .mini{background:linear-gradient(180deg,var(--parch),var(--parch2)); color:var(--ink); border:1px solid var(--gild-dim); border-radius:12px; padding:10px 8px 12px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; transition:.2s; position:relative}
+  .mini:hover{transform:translateY(-5px); border-color:var(--gild2); box-shadow:0 16px 34px -14px rgba(0,0,0,.7)}
+  .mini .mnum{font-family:var(--serif); font-size:11px; color:var(--gild-dim); letter-spacing:.12em}
+  .mini .millus{width:100%}
+  .mini .millus svg{width:100%; height:auto; max-height:104px}
+  .mini .mname{font-family:var(--serif); font-size:15px; text-align:center; line-height:1.1}
+  .mini .mit{font-family:var(--mono); font-size:9.5px; color:#8a5a2f; text-align:center; text-wrap:balance}
+
+  footer{margin-top:64px; text-align:center; color:var(--mist); font-size:13px}
+  footer .fnote{font-family:var(--serif); font-style:italic; font-size:16px; color:var(--gild); margin-bottom:10px; text-wrap:balance}
+  footer code{font-family:var(--mono); color:var(--gild2); background:rgba(240,205,122,.08); padding:2px 7px; border-radius:5px}
+  .disc{margin-top:18px; font-size:11.5px; color:#6a5f85; font-family:var(--mono)}
+  .author{max-width:640px; margin:24px auto 0; display:flex; gap:18px; align-items:center; text-align:left; background:linear-gradient(180deg,rgba(53,39,85,.5),rgba(42,31,71,.35)); border:1px solid rgba(240,205,122,.2); border-radius:16px; padding:20px 24px; box-shadow:0 18px 40px -22px rgba(0,0,0,.7)}
+  .author .acat{flex:0 0 78px; width:78px; height:78px; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 50% 42%, var(--velvet2), var(--velvet)); border:1px solid var(--gild-dim); display:flex; align-items:center; justify-content:center}
+  .author .acat svg{width:72px; height:72px}
+  .aname{font-family:var(--serif); font-size:19px; color:var(--parch); line-height:1.2}
+  .aname b{color:var(--gild2); font-weight:400; font-style:italic}
+  .abio{font-size:13px; color:var(--mist); margin:5px 0 13px; line-height:1.45}
+  .links{display:flex; flex-wrap:wrap; gap:8px}
+  .links a{font-family:var(--mono); font-size:12px; text-decoration:none; color:var(--gild2); border:1px solid var(--gild-dim); border-radius:20px; padding:6px 13px; transition:.2s; white-space:nowrap}
+  .links a:hover{background:rgba(240,205,122,.12); border-color:var(--gild2); transform:translateY(-1px)}
+  .links a.tg{color:#2a1c05; background:linear-gradient(180deg,var(--gild2),var(--gild)); border-color:var(--gild2); font-weight:600}
+  @media(max-width:560px){.author{flex-direction:column; text-align:center} .links{justify-content:center}}
+
+  @media(prefers-reduced-motion:reduce){ *{animation:none!important} .tcard,.illus svg,button,.mini{transition:none} }
+</style>
+
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">колода предсказаний · 22 карты</p>
+    <h1>Оракул <span class="amp">Системного</span> Аналитика</h1>
+    <p class="lede">Задай мысленно вопрос про работу, вытяни карту — и кот-аналитик выдаст
+      одно короткое предсказание на день. Как печенье с судьбой, только про спринты.</p>
+    <div class="rule"><span>✦ ✦ ✦</span></div>
+  </header>
+
+  <div class="stage">
+    <div class="card-slot">
+      <div class="tcard" id="tcard" role="button" tabindex="0" aria-label="Карта предсказания, нажмите чтобы вытянуть">
+        <div class="face back">
+          <div class="frame"></div>
+          <span class="zzz" style="top:60px;right:60px;font-size:16px">z</span>
+          <span class="zzz" style="top:44px;right:46px;font-size:22px">z</span>
+          <span class="zzz" style="top:24px;right:34px;font-size:30px">Z</span>
+          <svg viewBox="0 0 240 240" width="150" height="150" aria-hidden="true" id="backcat"></svg>
+          <div class="bwordmark">Oraculum Systematica</div>
+          <div class="bsub">спящий кот видит будущее спринта</div>
+        </div>
+        <div class="face front" id="cardFront"></div>
+      </div>
+    </div>
+
+    <div class="reading" id="reading">
+      <p class="prompt">Загадай вопрос про работу — <span class="k">«как пройдёт релиз?»</span> —
+        и вытяни предсказание дня. Одна карта, один ответ.</p>
+      <div class="controls">
+        <button class="primary" id="drawBtn">✦ Вытянуть предсказание</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gal-head"><span>Вся колода · 22 предсказания</span></div>
+  <div class="gallery" id="gallery"></div>
+
+  <footer>
+    <div class="fnote">Предсказания сбываются в 100% случаев. Плюс-минус весь бэклог.</div>
+    <div class="author">
+      <div class="acat"><svg viewBox="0 0 240 240" id="authorcat" aria-hidden="true"></svg></div>
+      <div class="ainfo">
+        <div class="aname">Колоду собрал Владимир — автор <b>@solo_teach</b></div>
+        <div class="abio">Канал про вход в IT и системный анализ с нуля: без пафоса, по делу и с котами. Заходи — там есть что почитать помимо предсказаний.</div>
+        <div class="links">
+          <a class="tg" href="https://t.me/solo_teach" target="_blank" rel="noopener">✈ Telegram</a>
+          <a href="https://vk.com/solo_teach_me" target="_blank" rel="noopener">ВКонтакте</a>
+          <a href="https://www.youtube.com/@solo_teach" target="_blank" rel="noopener">▶ YouTube</a>
+          <a href="https://ru.pinterest.com/ben301087/" target="_blank" rel="noopener">Pinterest</a>
+          <a href="https://new-sa.ru" target="_blank" rel="noopener">Курс «СА с нуля»</a>
+        </div>
+      </div>
+    </div>
+    <div class="disc">Совпадения с вашим спринтом случайны. Или нет.</div>
+  </footer>
+</div>
+
+<script>
+/* ---------- cat builder ---------- */
+function eyes(kind){
+  const L=104,R=136,y=122;
+  switch(kind){
+    case 'wide': return `<circle cx="${L}" cy="${y}" r="11" fill="#2c2138"/><circle cx="${R}" cy="${y}" r="11" fill="#2c2138"/>
+      <circle cx="${L+4}" cy="${y-4}" r="3.5" fill="#fff"/><circle cx="${R+4}" cy="${y-4}" r="3.5" fill="#fff"/>
+      <circle cx="${L-3}" cy="${y+3}" r="1.6" fill="#fff"/><circle cx="${R-3}" cy="${y+3}" r="1.6" fill="#fff"/>`;
+    case 'happy': return `<path d="M95 ${y+2} Q104 ${y-9} 113 ${y+2}" stroke="#2c2138" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <path d="M127 ${y+2} Q136 ${y-9} 145 ${y+2}" stroke="#2c2138" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+    case 'panic': return `<path d="M97 ${y-7} L110 ${y} L97 ${y+7}" stroke="#2c2138" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M143 ${y-7} L130 ${y} L143 ${y+7}" stroke="#2c2138" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    case 'dizzy': return `<circle cx="${L}" cy="${y}" r="7.5" fill="none" stroke="#2c2138" stroke-width="2.6"/><circle cx="${L}" cy="${y}" r="2.4" fill="#2c2138"/>
+      <circle cx="${R}" cy="${y}" r="7.5" fill="none" stroke="#2c2138" stroke-width="2.6"/><circle cx="${R}" cy="${y}" r="2.4" fill="#2c2138"/>`;
+    case 'sleepy': return `<path d="M95 ${y} Q104 ${y+8} 113 ${y}" stroke="#2c2138" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M127 ${y} Q136 ${y+8} 145 ${y}" stroke="#2c2138" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    default: return `<circle cx="${L}" cy="${y}" r="8.5" fill="#2c2138"/><circle cx="${R}" cy="${y}" r="8.5" fill="#2c2138"/>
+      <circle cx="${L+3}" cy="${y-3}" r="2.6" fill="#fff"/><circle cx="${R+3}" cy="${y-3}" r="2.6" fill="#fff"/>`;
+  }
+}
+function mouth(kind){
+  if(kind==='open') return `<ellipse cx="120" cy="144" rx="6" ry="8" fill="#a24a60"/><path d="M120 137 Q114 143 109 139 M120 137 Q126 143 131 139" stroke="#2c2138" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(kind==='grin') return `<path d="M120 137 Q112 149 104 139 M120 137 Q128 149 136 139" stroke="#2c2138" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M108 143 Q120 150 132 143" stroke="#2c2138" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(kind==='meh') return `<path d="M110 143 L130 143" stroke="#2c2138" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  return `<path d="M120 137 Q114 144 108 139 M120 137 Q126 144 132 139" stroke="#2c2138" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+}
+function catBase(o){
+  o=o||{};
+  const fur=o.fur||'#eac86b', ear=o.ear||'#f2a5b6', stripes=o.stripes||'#d9ad4a';
+  return `<g class="cat">
+    <path d="M86 96 L74 56 L114 88 Z" fill="${fur}"/><path d="M154 96 L166 56 L126 88 Z" fill="${fur}"/>
+    <path d="M89 90 L82 66 L108 87 Z" fill="${ear}"/><path d="M151 90 L158 66 L132 87 Z" fill="${ear}"/>
+    <circle cx="120" cy="123" r="43" fill="${fur}"/>
+    <path d="M120 82 q-7 12 0 20 q7 -8 0 -20" fill="${stripes}" opacity=".5"/>
+    <path d="M96 92 q-4 8 2 14" stroke="${stripes}" stroke-width="4" fill="none" opacity=".45" stroke-linecap="round"/>
+    <path d="M144 92 q4 8 -2 14" stroke="${stripes}" stroke-width="4" fill="none" opacity=".45" stroke-linecap="round"/>
+    ${o.cheek===false?'':'<ellipse cx="97" cy="136" rx="8.5" ry="5.5" fill="#f2889f" opacity=".5"/><ellipse cx="143" cy="136" rx="8.5" ry="5.5" fill="#f2889f" opacity=".5"/>'}
+    ${eyes(o.eyes)}
+    <path d="M115 131 L125 131 L120 137 Z" fill="#c2607a"/>
+    ${mouth(o.mouth)}
+    <g stroke="#5a4a3a" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round">
+      <line x1="84" y1="126" x2="60" y2="121"/><line x1="84" y1="132" x2="60" y2="134"/>
+      <line x1="156" y1="126" x2="180" y2="121"/><line x1="156" y1="132" x2="180" y2="134"/></g>
+  </g>`;
+}
+function paws(){return `<ellipse cx="100" cy="182" rx="14" ry="10" fill="#eac86b"/><ellipse cx="140" cy="182" rx="14" ry="10" fill="#eac86b"/>`;}
+
+let __gid=0;
+function g(c1,c2,cat,glyphs){
+  const id='rg'+(__gid++);
+  const gl=(glyphs||[]).map(a=>`<text x="${a[1]}" y="${a[2]}" font-size="${a[3]||20}" text-anchor="middle">${a[0]}</text>`).join('');
+  return `<svg viewBox="0 0 240 240" aria-hidden="true"><defs><radialGradient id="${id}" cx="50%" cy="40%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><circle cx="120" cy="120" r="112" fill="url(#${id})"/>${gl}${catBase(cat)}</svg>`;
+}
+
+const scenes = {
+  fool: ()=>`<svg viewBox="0 0 240 240" aria-hidden="true">
+    <defs><radialGradient id="gF${__gid++}" cx="50%" cy="42%"><stop offset="0%" stop-color="#fff3cf"/><stop offset="100%" stop-color="#f4ead2"/></radialGradient></defs>
+    <circle cx="120" cy="120" r="112" fill="url(#gF${__gid-1})"/>
+    ${['✦','✧','✦','✧','✦'].map((s,i)=>`<text x="${40+i*40}" y="${44+(i%2?18:0)}" font-size="${13+(i%2)*5}" fill="#e0a93c" opacity=".8">${s}</text>`).join('')}
+    ${paws()}
+    <rect x="92" y="176" width="56" height="30" rx="4" fill="#4a5b6e"/><rect x="96" y="180" width="48" height="20" rx="2" fill="#8fd0e8"/><text x="120" y="194" font-size="11" fill="#2c2138" text-anchor="middle" font-family="monospace">TODO</text>
+    ${catBase({eyes:'wide',mouth:'open'})}
+    <path d="M100 66 L120 34 L140 66 Z" fill="#e05a7a"/><path d="M100 66 h40 v6 h-40 Z" fill="#c23d5e"/><circle cx="120" cy="32" r="6" fill="#ffd94a"/>
+    <text x="150" y="150" font-size="20" fill="#e0a93c">✦</text></svg>`,
+  moon: ()=>`<svg viewBox="0 0 240 240" aria-hidden="true">
+    <defs><radialGradient id="gM${__gid++}" cx="50%" cy="35%"><stop offset="0%" stop-color="#3a4a78"/><stop offset="100%" stop-color="#1c2444"/></radialGradient></defs>
+    <circle cx="120" cy="120" r="112" fill="url(#gM${__gid-1})"/>
+    <g fill="#f0cd7a"><circle cx="70" cy="52" r="1.7"/><circle cx="176" cy="46" r="2.1"/><circle cx="150" cy="80" r="1.4"/><circle cx="52" cy="96" r="1.5"/><circle cx="196" cy="104" r="1.6"/></g>
+    <path d="M188 44 a30 30 0 1 0 8 44 a24 24 0 1 1 -8 -44 Z" fill="#f2e2a0"/>
+    <text x="66" y="86" font-size="26" fill="#9fb0e0" opacity=".9" font-family="Georgia">?</text>
+    <text x="158" y="132" font-size="20" fill="#9fb0e0" opacity=".75" font-family="Georgia">?</text>
+    <text x="92" y="70" font-size="15" fill="#9fb0e0" opacity=".6" font-family="Georgia">?</text>
+    <g opacity=".85"><path d="M20 196 q30 -16 60 0 t60 0 t60 0 t60 0 V240 H20 Z" fill="#2a3358"/><path d="M10 210 q30 -14 60 0 t60 0 t60 0 t60 0 V240 H10 Z" fill="#343f6b" opacity=".8"/></g>
+    ${catBase({fur:'#c9c2e0',ear:'#b6a6d6',stripes:'#9f97c4',eyes:'normal',mouth:'meh'})}</svg>`,
+  hanged: ()=>`<svg viewBox="0 0 240 240" aria-hidden="true">
+    <defs><radialGradient id="gH${__gid++}" cx="50%" cy="50%"><stop offset="0%" stop-color="#dfe6d8"/><stop offset="100%" stop-color="#eadfc4"/></radialGradient></defs>
+    <circle cx="120" cy="120" r="112" fill="url(#gH${__gid-1})"/>
+    <rect x="30" y="30" width="180" height="9" rx="4" fill="#7a5c3a"/>
+    <line x1="120" y1="39" x2="120" y2="70" stroke="#9c7c4a" stroke-width="4"/>
+    <circle cx="120" cy="118" r="52" fill="#f0cd7a" opacity=".25"/>
+    <g transform="rotate(180 120 128)">${catBase({fur:'#e0b6cf',ear:'#f2a5b6',stripes:'#cf9ab8',eyes:'dizzy',mouth:'meh',cheek:false})}</g>
+    <rect x="150" y="150" width="46" height="40" rx="4" fill="#f4ead2" stroke="#c2a25a" stroke-width="2"/>
+    <rect x="150" y="150" width="46" height="12" rx="4" fill="#c2607a"/><text x="173" y="180" font-size="18" fill="#8a5a2f" text-anchor="middle" font-family="Georgia">?</text></svg>`,
+  tower: ()=>`<svg viewBox="0 0 240 240" aria-hidden="true">
+    <defs><radialGradient id="gT${__gid++}" cx="50%" cy="40%"><stop offset="0%" stop-color="#5a2438"/><stop offset="100%" stop-color="#2a1424"/></radialGradient></defs>
+    <circle cx="120" cy="120" r="112" fill="url(#gT${__gid-1})"/>
+    <path d="M60 40 L96 96 L74 96 L104 150" stroke="#ffd94a" stroke-width="5" fill="none" stroke-linejoin="round"/>
+    <g transform="rotate(9 120 150)">${[0,1,2,3].map(i=>`<rect x="94" y="${196-i*30}" width="52" height="26" rx="3" fill="#4a5b6e" stroke="#6d8296" stroke-width="1.5"/><circle cx="103" cy="${209-i*30}" r="3" fill="#7ee0a0"/><circle cx="113" cy="${209-i*30}" r="3" fill="#ffd94a"/>`).join('')}</g>
+    <g transform="translate(6 -70) scale(.82)">${catBase({eyes:'panic',mouth:'open'})}</g>
+    <path d="M96 70 q-8 -14 4 -22 q-2 12 8 6 q6 12 -12 16Z" fill="#ff8a3c"/><path d="M150 74 q-8 -14 4 -22 q-2 12 8 6 q6 12 -12 16Z" fill="#ffb03c"/>
+    <text x="46" y="180" font-size="16" fill="#ffd94a">✦</text><text x="196" y="150" font-size="14" fill="#ff8a3c">✦</text></svg>`,
+  world: ()=>`<svg viewBox="0 0 240 240" aria-hidden="true">
+    <defs><radialGradient id="gW${__gid++}" cx="50%" cy="42%"><stop offset="0%" stop-color="#e9f0d8"/><stop offset="100%" stop-color="#e3dcbe"/></radialGradient></defs>
+    <circle cx="120" cy="120" r="112" fill="url(#gW${__gid-1})"/>
+    <g fill="none" stroke="#5a8a4a" stroke-width="6" stroke-linecap="round"><path d="M60 60 Q30 120 60 186"/><path d="M180 60 Q210 120 180 186"/></g>
+    <g fill="#6fa35a">${[0,1,2,3,4].map(i=>`<ellipse cx="${52+(i%2?4:-4)}" cy="${70+i*26}" rx="9" ry="5" transform="rotate(${i%2?40:-40} 52 ${70+i*26})"/><ellipse cx="${188+(i%2?-4:4)}" cy="${70+i*26}" rx="9" ry="5" transform="rotate(${i%2?-40:40} 188 ${70+i*26})"/>`).join('')}</g>
+    ${['#ff8ab0','#ffd94a','#7ec8ff','#a0e88a'].map((c,i)=>`<rect x="${64+i*32}" y="${44+(i%2?10:0)}" width="7" height="11" rx="2" fill="${c}" transform="rotate(${i*40-40} ${68+i*32} 50)"/>`).join('')}
+    <g transform="translate(0 -6)"><ellipse cx="120" cy="180" rx="30" ry="11" fill="#eac86b"/>
+      <path d="M84 150 q-14 -18 -6 -34" stroke="#eac86b" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <path d="M156 150 q14 -18 6 -34" stroke="#eac86b" stroke-width="13" fill="none" stroke-linecap="round"/>
+      ${catBase({eyes:'happy',mouth:'grin'})}</g>
+    <text x="120" y="44" font-size="18" fill="#e0a93c" text-anchor="middle">✦ ✦ ✦</text></svg>`,
+  sleeper: ()=>`<svg viewBox="0 0 240 240" aria-hidden="true">
+    <ellipse cx="120" cy="150" rx="66" ry="40" fill="#3a2c5c"/>
+    <g transform="translate(0 6)">${catBase({fur:'#c9b26a',ear:'#c98aa0',stripes:'#b8994a',eyes:'sleepy',mouth:'default',cheek:true})}</g>
+    <path d="M70 180 q50 26 100 0" stroke="#4a3a6c" stroke-width="5" fill="none"/></svg>`,
+  magician:  ()=>g('#33456e','#1a2740',{eyes:'normal',mouth:'grin'},[['🪄',60,68,26],['✨',186,58,22],['📊',196,150,22],['⚙️',44,150,20]]),
+  priestess: ()=>g('#3d2f66','#241a3d',{fur:'#cdbfe6',ear:'#b7a4dd',stripes:'#a595c8',eyes:'normal',mouth:'meh'},[['📜',58,72,26],['🌙',186,56,24],['🗝️',192,152,22]]),
+  empress:   ()=>g('#4a5a38','#2c3620',{eyes:'happy',mouth:'grin'},[['🌸',56,66,26],['🌱',188,150,24],['💚',188,58,22]]),
+  emperor:   ()=>g('#5a2f2f','#331b1b',{eyes:'meh',mouth:'meh'},[['👑',120,46,30],['⚡',188,150,24],['📉',48,150,22]]),
+  hierophant:()=>g('#3a3452','#211e33',{eyes:'meh',mouth:'default'},[['🏛️',120,50,30],['📖',188,152,24],['✦',52,150,18]]),
+  lovers:    ()=>g('#4a2c50','#291630',{eyes:'normal',mouth:'default'},[['💞',120,46,28],['🧩',52,150,24],['⚙️',190,150,22]]),
+  chariot:   ()=>g('#2f3c60','#1a2338',{eyes:'wide',mouth:'grin'},[['🚀',60,64,28],['🏁',188,150,24],['✨',190,58,20]]),
+  strength:  ()=>g('#4a3a26','#2a2014',{eyes:'happy',mouth:'grin'},[['🦁',186,150,28],['💪',54,150,24],['✨',60,60,20]]),
+  hermit:    ()=>g('#20263a','#12172a',{eyes:'sleepy',mouth:'default'},[['🏮',60,66,28],['📄',188,152,24],['✦',186,58,16]]),
+  wheel:     ()=>g('#3a2e54','#211936',{eyes:'dizzy',mouth:'meh'},[['🎡',120,48,30],['🔄',188,150,24],['🔄',50,150,20]]),
+  justice:   ()=>g('#2a3a46','#182530',{eyes:'meh',mouth:'default'},[['⚖️',120,50,30],['✅',188,152,22],['✦',52,150,16]]),
+  death:     ()=>g('#2b2540','#181327',{fur:'#c8c2d4',ear:'#b0a8c0',stripes:'#9c94ad',eyes:'normal',mouth:'default'},[['🦋',60,64,28],['🌑',188,56,24],['🕯️',192,152,22]]),
+  temperance:()=>g('#274044','#152528',{eyes:'normal',mouth:'default'},[['⚗️',58,66,26],['💧',190,150,24],['☯️',188,58,22]]),
+  devil:     ()=>g('#3c1c26','#220f16',{eyes:'panic',mouth:'meh'},[['⛓️',56,150,26],['🔥',188,150,26],['🕸️',60,62,22]]),
+  star:      ()=>g('#1c2848','#101a34',{eyes:'happy',mouth:'grin'},[['⭐',60,62,28],['🌟',186,58,24],['✨',190,150,22],['✨',50,150,20]]),
+  sun:       ()=>g('#5a4820','#332812',{eyes:'happy',mouth:'grin'},[['☀️',120,48,34],['✨',56,150,22],['✨',188,150,22]]),
+  judgement: ()=>g('#34304e','#1e1b30',{eyes:'wide',mouth:'open'},[['🎺',58,66,28],['📣',188,152,24],['✨',188,58,20]])
+};
+
+/* ---------- 22 карт: одно короткое предсказание на карту ---------- */
+const cards = [
+  {key:'fool',num:'0',name:'Шут',it:'джун',pred:'Ты скажешь «да тут работы на пару часов». Колода уже смеётся.'},
+  {key:'magician',num:'I',name:'Маг',it:'инструменты',pred:'Ты нарисуешь идеальную BPMN-схему. Её откроет один человек. И то по диагонали.'},
+  {key:'priestess',num:'II',name:'Верховная Жрица',it:'документация',pred:'Актуальная документация есть. Она в голове у Сергея. Сергей уволился в марте.'},
+  {key:'empress',num:'III',name:'Императрица',it:'бэклог',pred:'В бэклоге 247 задач с меткой «критично». Сегодня ты заведёшь 248-ю.'},
+  {key:'emperor',num:'IV',name:'Император',it:'стейкхолдер',pred:'Заказчик попросит «просто одно поле». За ним прячется интеграция с тремя системами.'},
+  {key:'hierophant',num:'V',name:'Иерофант',it:'легаси-обычаи',pred:'Ты спросишь «почему так сделано?». Тебе ответят «не трогай, оно работает». Оно не работает.'},
+  {key:'lovers',num:'VI',name:'Влюблённые',it:'выбор решения',pred:'Ты подготовишь два варианта решения на выбор. Заказчик выберет оба и попросит объединить.'},
+  {key:'chariot',num:'VII',name:'Колесница',it:'сдача в разработку',pred:'Ты с триумфом передашь ТЗ в разработку. Через день оно вернётся с вопросом: «а что здесь имелось в виду?».'},
+  {key:'strength',num:'VIII',name:'Сила',it:'заказчик',pred:'Разъярённый заказчик придёт на созвон. Ты покажешь мокап — и он забудет, зачем пришёл.'},
+  {key:'hermit',num:'IX',name:'Отшельник',it:'ресёрч',pred:'Ты сядешь разобраться в одном бизнес-процессе на 20 минут. Через 4 часа выяснишь, что целиком его не знает никто.'},
+  {key:'wheel',num:'X',name:'Колесо Фортуны',it:'change request',pred:'Ты финализируешь ТЗ. Через 15 минут прилетит письмо с темой «маленькая правочка».'},
+  {key:'justice',num:'XI',name:'Справедливость',it:'QA',pred:'QA найдёт баг, который не воспроизводится. Он воспроизведётся только у заказчика. На демо.'},
+  {key:'hanged',num:'XII',name:'Повешенный',it:'ждём заказчика',pred:'Ты ждёшь ответа заказчика с прошлого вторника. Он ждёт твоего. Так и живёте.'},
+  {key:'death',num:'XIII',name:'Смерть',it:'депрекейт',pred:'Ты решишь выпилить процесс, которым никто не пользуется. Им пользуется бухгалтерия. Молча.'},
+  {key:'temperance',num:'XIV',name:'Умеренность',it:'scope/time/budget',pred:'Заказчик хочет быстро, дёшево и качественно. Колода разрешает выбрать один пункт.'},
+  {key:'devil',num:'XV',name:'Дьявол',it:'легаси',pred:'Ты предложишь заменить систему из 2011 года. И узнаешь, что на ней тихо держится половина компании.'},
+  {key:'tower',num:'XVI',name:'Башня',it:'демо',pred:'Демо пойдёт как по маслу. Ровно до вопроса из зала, который ты не предусмотрел.'},
+  {key:'star',num:'XVII',name:'Звезда',it:'оно живо',pred:'Оно внезапно заработает. Почему — не спрашивай. Просто медленно отойди и не трогай.'},
+  {key:'moon',num:'XVIII',name:'Луна',it:'требования',pred:'На вопрос «что должно быть на кнопке?» заказчик ответит «ну сделайте красиво». И уйдёт в закат.'},
+  {key:'sun',num:'XIX',name:'Солнце',it:'ясность',pred:'Сегодня все поймут задачу одинаково. Прислушайся — где-то на горе свистнул рак.'},
+  {key:'judgement',num:'XX',name:'Суд',it:'ретро',pred:'На ретро вы честно решите, что в следующем спринте будет иначе. Не будет.'},
+  {key:'world',num:'XXI',name:'Мир',it:'релиз',pred:'Проект закроется. Ты выдохнешь. И тут в чат: «а можно ещё одну маленькую фичу?»'}
+];
+
+/* ---------- render ---------- */
+document.getElementById('backcat').innerHTML = scenes.sleeper();
+document.getElementById('authorcat').innerHTML = scenes.sleeper();
+
+function frontHTML(c){
+  return `<div class="inner-b"></div><span class="corner tl">✦</span><span class="corner tr">✦</span><span class="corner bl">✦</span><span class="corner br">✦</span>
+    <div class="fnum">${c.num} · Аркан</div><div class="fname">${c.name}</div><div class="fit">// ${c.it}</div>
+    <div class="illus">${scenes[c.key]()}</div><div class="fpred">${c.pred}</div>`;
+}
+function readingHTML(c){
+  return `<p class="r-eyebrow">✦ Предсказание дня</p>
+    <p class="r-pred">${c.pred}</p>
+    <div class="r-sign"><span class="dash">—</span><span class="nm">${c.name}</span><span class="num">Аркан ${c.num}</span><span class="th">// ${c.it}</span></div>
+    <div class="controls"><button class="primary" id="drawBtn">✦ Вытянуть ещё</button><button class="ghost" id="flipBtn">↺ Убрать в колоду</button></div>`;
+}
+
+const tcard=document.getElementById('tcard'), front=document.getElementById('cardFront'), reading=document.getElementById('reading');
+let lastIdx=-1;
+function draw(idx){
+  if(idx==null){ do{ idx=Math.floor(Math.random()*cards.length);}while(idx===lastIdx&&cards.length>1); }
+  lastIdx=idx; const c=cards[idx];
+  if(tcard.classList.contains('flipped')){ tcard.classList.remove('flipped'); setTimeout(()=>reveal(c),450); }
+  else reveal(c);
+}
+function reveal(c){
+  front.innerHTML=frontHTML(c);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>tcard.classList.add('flipped')));
+  reading.innerHTML=readingHTML(c); bindReading();
+}
+function bindReading(){
+  const d=document.getElementById('drawBtn'); if(d) d.onclick=()=>draw();
+  const f=document.getElementById('flipBtn'); if(f) f.onclick=()=>tcard.classList.remove('flipped');
+}
+document.getElementById('drawBtn').onclick=()=>draw();
+tcard.addEventListener('click',()=>{ if(tcard.classList.contains('flipped')) tcard.classList.remove('flipped'); });
+tcard.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(tcard.classList.contains('flipped')) tcard.classList.remove('flipped'); else draw(); }});
+
+const gal=document.getElementById('gallery');
+gal.innerHTML=cards.map((c,i)=>`<div class="mini" data-i="${i}" role="button" tabindex="0">
+  <div class="mnum">${c.num}</div><div class="millus">${scenes[c.key]()}</div>
+  <div class="mname">${c.name}</div><div class="mit">// ${c.it}</div></div>`).join('');
+gal.querySelectorAll('.mini').forEach(m=>{
+  const go=()=>{ draw(+m.dataset.i); document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'}); };
+  m.onclick=go; m.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); }};
+});
+
+(function(){
+  const sky=document.getElementById('sky'), n=60, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  for(let i=0;i<n;i++){ const s=document.createElement('span'); s.className='star'; const sz=Math.random()*2+1;
+    s.style.width=s.style.height=sz+'px'; s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*4)+'s'; if(reduce) s.style.animation='none'; sky.appendChild(s); }
+})();
+</script>
+</body>
+</html>

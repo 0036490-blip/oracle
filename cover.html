@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root{
+    --void:#171029; --velvet:#2a1f47; --velvet2:#352755;
+    --gild:#d4a94a; --gild2:#f0cd7a; --gild-dim:#9c7c39;
+    --parch:#f4ead2; --ink:#2c2138; --mist:#b3a7cf;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,"Segoe UI",Roboto,sans-serif;
+    --mono:"Cascadia Code","Consolas",ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0d0820}
+  .cover{
+    width:1200px; height:630px; position:relative; overflow:hidden;
+    background:
+      radial-gradient(700px 500px at 22% 40%, #2f2057 0%, transparent 62%),
+      radial-gradient(700px 500px at 88% 90%, #241a3d 0%, transparent 58%),
+      var(--void);
+    display:flex; align-items:center; gap:56px; padding:0 76px;
+    font-family:var(--sans); color:var(--parch);
+  }
+  .star{position:absolute; background:var(--gild2); border-radius:50%; box-shadow:0 0 8px 2px rgba(240,205,122,.5)}
+  /* card back */
+  .card{flex:0 0 356px; height:520px; position:relative; transform:rotate(-5deg);
+    border-radius:22px; padding:22px;
+    background:repeating-linear-gradient(45deg, rgba(240,205,122,.05) 0 12px, transparent 12px 24px), radial-gradient(circle at 50% 40%, var(--velvet2), var(--velvet) 72%);
+    border:1px solid var(--gild-dim);
+    box-shadow:0 40px 80px -24px rgba(0,0,0,.85), 0 0 0 1px rgba(240,205,122,.12);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px}
+  .card .frame{position:absolute; inset:16px; border:1px solid rgba(240,205,122,.42); border-radius:14px}
+  .card .frame::before{content:"❖"; position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--velvet); color:var(--gild); padding:0 10px; font-size:19px}
+  .card .frame::after{content:"❖"; position:absolute; bottom:-14px; left:50%; transform:translateX(-50%); background:var(--velvet); color:var(--gild); padding:0 10px; font-size:19px}
+  .card svg{width:190px; height:190px}
+  .card .wm{font-family:var(--mono); font-size:13px; letter-spacing:.34em; color:var(--gild); text-transform:uppercase; margin-top:14px}
+  .card .ws{font-family:var(--serif); font-style:italic; color:var(--mist); font-size:15px}
+  .zz{position:absolute; font-family:var(--serif); color:var(--gild2)}
+  /* text block */
+  .txt{flex:1}
+  .eyebrow{font-family:var(--mono); font-size:16px; letter-spacing:.26em; text-transform:uppercase; color:var(--gild); margin-bottom:20px}
+  h1{font-family:var(--serif); font-weight:400; font-size:66px; line-height:1.02; color:var(--parch); text-shadow:0 2px 22px rgba(240,205,122,.2)}
+  h1 .amp{color:var(--gild2); font-style:italic}
+  .tag{font-size:23px; line-height:1.42; color:var(--mist); margin-top:22px; max-width:20ch}
+  .foot{display:flex; align-items:center; gap:14px; margin-top:34px}
+  .foot .chip{font-family:var(--mono); font-size:17px; color:#2a1c05; background:linear-gradient(180deg,var(--gild2),var(--gild)); padding:9px 18px; border-radius:24px; font-weight:600}
+  .foot .site{font-family:var(--mono); font-size:16px; color:var(--gild); letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="star" style="left:20%;top:16%;width:5px;height:5px"></div>
+  <div class="star" style="left:44%;top:9%;width:3px;height:3px"></div>
+  <div class="star" style="left:63%;top:20%;width:4px;height:4px"></div>
+  <div class="star" style="left:83%;top:12%;width:3px;height:3px;opacity:.7"></div>
+  <div class="star" style="left:92%;top:38%;width:5px;height:5px"></div>
+  <div class="star" style="left:70%;top:78%;width:4px;height:4px;opacity:.8"></div>
+  <div class="star" style="left:54%;top:88%;width:3px;height:3px;opacity:.7"></div>
+  <div class="star" style="left:12%;top:82%;width:4px;height:4px"></div>
+  <div class="star" style="left:8%;top:52%;width:3px;height:3px;opacity:.6"></div>
+
+  <div class="card">
+    <div class="frame"></div>
+    <span class="zz" style="top:70px;right:60px;font-size:20px">z</span>
+    <span class="zz" style="top:50px;right:44px;font-size:28px">z</span>
+    <span class="zz" style="top:26px;right:30px;font-size:38px">Z</span>
+    <svg viewBox="0 0 240 240" id="catcanvas" aria-hidden="true"></svg>
+    <div class="wm">Oraculum Systematica</div>
+    <div class="ws">спящий кот видит будущее спринта</div>
+  </div>
+
+  <div class="txt">
+    <div class="eyebrow">Колода предсказаний · 22 карты</div>
+    <h1>Оракул<br><span class="amp">Системного</span><br>Аналитика</h1>
+    <div class="tag">Гадаем не на любовь, а на сроки. Вытяни карту дня — кот-аналитик подскажет, что ждёт в спринте.</div>
+    <div class="foot">
+      <span class="chip">🐱 @solo_teach</span>
+      <span class="site">solo-teach.github.io/oracle</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function catBase(o){
+  o=o||{};
+  const fur=o.fur||'#c9b26a', ear=o.ear||'#c98aa0', stripes=o.stripes||'#b8994a';
+  const L=104,R=136,y=122;
+  return `<g>
+    <path d="M86 96 L74 56 L114 88 Z" fill="${fur}"/><path d="M154 96 L166 56 L126 88 Z" fill="${fur}"/>
+    <path d="M89 90 L82 66 L108 87 Z" fill="${ear}"/><path d="M151 90 L158 66 L132 87 Z" fill="${ear}"/>
+    <circle cx="120" cy="123" r="43" fill="${fur}"/>
+    <path d="M120 82 q-7 12 0 20 q7 -8 0 -20" fill="${stripes}" opacity=".5"/>
+    <ellipse cx="97" cy="136" rx="8.5" ry="5.5" fill="#f2889f" opacity=".5"/><ellipse cx="143" cy="136" rx="8.5" ry="5.5" fill="#f2889f" opacity=".5"/>
+    <path d="M95 ${y} Q104 ${y+8} 113 ${y}" stroke="#2c2138" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M127 ${y} Q136 ${y+8} 145 ${y}" stroke="#2c2138" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M115 131 L125 131 L120 137 Z" fill="#c2607a"/>
+    <path d="M120 137 Q114 144 108 139 M120 137 Q126 144 132 139" stroke="#2c2138" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <g stroke="#5a4a3a" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round">
+      <line x1="84" y1="126" x2="60" y2="121"/><line x1="84" y1="132" x2="60" y2="134"/>
+      <line x1="156" y1="126" x2="180" y2="121"/><line x1="156" y1="132" x2="180" y2="134"/></g>
+  </g>`;
+}
+document.getElementById('catcanvas').innerHTML =
+  '<ellipse cx="120" cy="150" rx="66" ry="40" fill="#3a2c5c"/>' +
+  '<g transform="translate(0 6)">' + catBase({}) + '</g>' +
+  '<path d="M70 180 q50 26 100 0" stroke="#4a3a6c" stroke-width="5" fill="none"/>';
+</script>
+</body>
+</html>
